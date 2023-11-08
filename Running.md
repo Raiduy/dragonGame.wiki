@@ -74,6 +74,7 @@ When a user experiment is run, the following list of events are raised in order 
 
 *TODO: Add visualization similar to [robot-runner timeline of events](documentation/ICSE_2021.pdf)*
 
+### Experiment variations
 Variations are automatically created by the Experiment Runner in accordance to the user-defined run table (Factors, Treatment levels, and variation exclusions).
 
 Further detailed description of the events and their expected callback behavior can be found in the generated config. One thing to notice in the config is that, each callback function that is associated with a variation, accepts a `context: RunnerContext` parameter that describes the current variation.
