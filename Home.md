@@ -9,4 +9,5 @@ Experiment Runner is a generic framework to automatically execute measurement-ba
   * [Experiment Events](https://github.com/Raiduy/dragonGame/wiki/Features#Experiment-events)
 * [Running](https://github.com/Raiduy/dragonGame/wiki/Running)
   * [Requirements](https://github.com/Raiduy/dragonGame/wiki/Running#requirements)
+* [Plugins & Uses](https://github.com/Raiduy/dragonGame/wiki/Plugins)
 * [Internal Details](https://github.com/Raiduy/dragonGame/wiki/Internal-Details)
