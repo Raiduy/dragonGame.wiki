@@ -4,15 +4,19 @@ A JSON config that maps devices names to their adb ids for easy reference in con
 ## config.json
 Below is a reference to the fields for the experiment configuration. It is not always updated.
 
+### adb_path
 **adb_path** *string*
 Path to adb.  Normally don't need to include.  Example path: `/opt/platform-tools/adb`
 
+### monkeyrunner_path
 **monkeyrunner_path** *string*
 Path to Monkeyrunner. Example path: `/opt/platform-tools/bin/monkeyrunner`
 
+### type
 **type** *string*
 Type of the experiment. Can be `web`, `native` or `plugintest`
 
+### devices_spec
 **devices_spec** *string*
 Specify this property inside of your config to specify a `devices.json` outside of the Android Runner repository. For example:
 
@@ -28,21 +32,27 @@ Specify this property inside of your config to specify a `devices.json` outside 
  }
  ```
 
+### repetitions
 **repetitions** *positive integer*
 Number of times each application is profiled in an experiment.
 
+### clear_cache
 **clear_cache** *boolean*
 Clears the cache before every run for both web and native experiments.  Default is *false*.
 
+### randomization
 **randomization** *boolean*
 Random order of run execution. Default is *false*.
 
+### duration
 **duration** *positive integer*
 The duration of each run in milliseconds, default is 0. Setting a too short duration may lead to missing results when running native experiments, it is advised to set a higher duration time if unexpected results appear.
 
+### reset_adb_among_runs
 **reset_adb_among_runs** *boolean*
 Restarts the adb connection after each run.  Default is *false*.
 
+### time_between_run
 **time_between_run** *positive integer*
 The time that the framework waits between 2 successive experiment runs. Default is 0. 
 The **usb_handler** option enables Android Runner to disable the USB connection during each run (while AR is profiling) and enables it after the run. This allows
@@ -61,6 +71,7 @@ uhubctl is only compatible with a selection of devices (see the full list on Git
 - When a USB block/mass storage device is connected, in addition to your device(s) under test, it is likely that the power will turn back on after a few seconds. This is caused by the fact that some device drivers in the kernel are surprised by USB device being turned off and automatically try to power it back on.
 The easiest way to fix this issue to disconnect the USB block/mass storage. An alternative is to use the `udiskctl`, see [here](https://github.com/mvp/uhubctl#usb-devices-are-not-removed-after-port-power-down-on-linux) for more info.
 
+### run_stopping_condition
 The **run_stopping_condition** makes it possible to stop the current run when a specific event is triggered. If no event is triggered the run will continue as usual. Right now there are 3 supported events. When the logcat_regex or post_request conditions are used users can also stop the run by using the stop() function call.
 
 1. A regex in the logcat is matched.
@@ -92,6 +103,7 @@ The **run_stopping_condition** makes it possible to stop the current run when a 
         args[0].stop()
     ```
 
+### devices
 **devices** *JSON*
 A JSON object to describe the devices to be used and their arguments. Below are several examples:
 ```js
@@ -120,14 +132,19 @@ A JSON object to describe the devices to be used and their arguments. Below are 
     "nexus6p": {}
   }
 ```
+
+#### logcat_buffer_size
 The **logcat_buffer_size** option specifies the size of the logcat buffer in KB (1KB = 1024 Bytes) for the given device. This must be an integer between 64 and 262144 (which is 256MB in KB). If this value is not set a default value of 131072KB (128MB) is used.
 
 Note that the last two examples result in the same behaviour.
 
+#### root_disable_charging
 The **root_disable_charging** option specifies if the devices needs to be root charging disabled by writing the **charging_disabled_value** to the **usb_charging_disabled_file**. Different devices have different values for the **charging_disabled_value** and **usb_charging_disabled_file**, so be careful when using this feature. Also keep an eye out on the battery percentage when using this feature. If the battery dies when the charging is root disabled, it becomes impossible to charge the device via USB.
 
+#### device_settings_reqs
 **device_settings_reqs** can be set to programmatically enable and disable settings on the test device for native apps.  It was added to automate the process of turning on and off location services in a randomized experiment where some applications required it and others that didn't.  Two options available currently: location services with the help of Google and one without.  
 
+#### location_high_accuracy
 **location_high_accuracy** is the option for location services with Google; **location_gps_only** is the other.  More adb commands are likely to be added in the future that work for other sensors and settings.  Turn off location services before the experiment starts.
 
 **WARNING:** Always check the battery settings of the device for the charging status of the device after using root disable charging.
@@ -136,9 +153,11 @@ If the device isn't charging after the experiment is finished, reset the chargin
 adb su -c 'echo <charging enabled value> > <usb_charging_disabled_file>'
 ```
 
+### paths
 **paths** *Array\<String\>*
 The paths to the APKs/URLs to test with. In case of the APKs, this is the path on the local file system.
 
+### apps
 **apps** *Array\<String\>*
 The package names of the apps to test when the apps are already installed on the device. For example:
 ```js
@@ -148,10 +167,12 @@ The package names of the apps to test when the apps are already installed on the
   ]
 ```
 
+### browsers
 **browsers** *Array\<String\>*
 *Dependent on type = web*
 The names of browser(s) to use. Currently supported values are `chrome`, `firefox` and `opera`.
 
+### profilers
 **profilers** *JSON*
 A JSON object to describe the profiler plugins to be used and their arguments. Check the [Plugin Profilers](TODO) page for more detailed explanations on the profilers. Below, an example is found:
 ```json
@@ -173,12 +194,15 @@ A JSON object to describe the profiler plugins to be used and their arguments. C
 
 The profiler section may accept custom aggregation [scripts](https://github.com/S2-group/android-runner/tree/master/AndroidRunner/Plugins/garbagecollection).  If a user specified aggregation script is used then the script should contain a ```bash main(dummy, data_dir, result_file)``` method, as this method is used as the entry point to the script.  The aggregation options are as follows:
 
+### subject_aggregation
 **subject_aggregation** *string*
 Specify which subject aggregation to use. The default is the subject aggregation provided by the profiler.
 
+### experiment_aggregation
 **experiment_aggregation** *string*
 Specify which experiment aggregation to use. The default is the experiment aggregation provided by the profiler.
 
+### scripts
 **scripts** *JSON*
 A JSON list of types and paths of scripts to run. Below is an example:
 ```js
