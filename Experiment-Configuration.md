@@ -1,7 +1,7 @@
-### devices.json
+## devices.json
 A JSON config that maps devices names to their adb ids for easy reference in config files.
 
-### config.json
+## config.json
 Below is a reference to the fields for the experiment configuration. It is not always updated.
 
 **adb_path** *string*
