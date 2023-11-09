@@ -1,0 +1,170 @@
+### devices.json
+A JSON config that maps devices names to their adb ids for easy reference in config files.
+
+### config.json
+Below is a reference to the fields for the experiment configuration. It is not always updated.
+
+**adb_path** *string*
+Path to adb.  Normally don't need to include.  Example path: `/opt/platform-tools/adb`
+
+**monkeyrunner_path** *string*
+Path to Monkeyrunner. Example path: `/opt/platform-tools/bin/monkeyrunner`
+
+**type** *string*
+Type of the experiment. Can be `web`, `native` or `plugintest`
+
+**devices_spec** *string*
+Specify this property inside of your config to specify a `devices.json` outside of the Android Runner repository. For example:
+
+ ```js
+ {
+   // ....
+   "type": "native",
+   "devices_spec": "/home/user/experiments/devices.json",
+   "devices": {
+     "nexus6p": {}
+   },
+   // ...
+ }
+ ```
+
+**repetitions** *positive integer*
+Number of times each application is profiled in an experiment.
+
+**clear_cache** *boolean*
+Clears the cache before every run for both web and native experiments.  Default is *false*.
+
+**randomization** *boolean*
+Random order of run execution. Default is *false*.
+
+**duration** *positive integer*
+The duration of each run in milliseconds, default is 0. Setting a too short duration may lead to missing results when running native experiments, it is advised to set a higher duration time if unexpected results appear.
+
+**reset_adb_among_runs** *boolean*
+Restarts the adb connection after each run.  Default is *false*.
+
+**time_between_run** *positive integer*
+The time that the framework waits between 2 successive experiment runs. Default is 0. 
+The **usb_handler** option enables Android Runner to disable the USB connection during each run (while AR is profiling) and enables it after the run. This allows
+devices to charge inbetween runs. In addition, some (energy) profilers can only provide accurate measurements when there is no charge flowing into the battery during profiling. To use this option the device(s) should be connected to ADB using WiFi.
+The option expects a JSON object with "enable_command" and "disable_command" as keys and the corresponding commands as values.
+
+```js
+"usb_handler" : {
+                "enable_command"  : "uhubctl -l 2 -a 1",
+                "disable_command" : "uhubctl -l 2 -a 0" 
+                }
+```
+The example above uses [uhubtl](https://github.com/mvp/uhubctl), an utilitiy that makes it possible to programmatically enable and disable USB port(s). Please note
+uhubctl is only compatible with a selection of devices (see the full list on GitHub). We have used and tested uhubctl primarily on a Raspberry PI 4B. There are a few caveats when using uhubctl on the Raspberry PI 4B:
+- You cannot specify which USB port to enable or disable. Either ALL USB ports are enabled or ALL USB ports are disabled.
+- When a USB block/mass storage device is connected, in addition to your device(s) under test, it is likely that the power will turn back on after a few seconds. This is caused by the fact that some device drivers in the kernel are surprised by USB device being turned off and automatically try to power it back on.
+The easiest way to fix this issue to disconnect the USB block/mass storage. An alternative is to use the `udiskctl`, see [here](https://github.com/mvp/uhubctl#usb-devices-are-not-removed-after-port-power-down-on-linux) for more info.
+
+The **run_stopping_condition** makes it possible to stop the current run when a specific event is triggered. If no event is triggered the run will continue as usual. Right now there are 3 supported events. When the logcat_regex or post_request conditions are used users can also stop the run by using the stop() function call.
+
+1. A regex in the logcat is matched.
+
+      With the configuration below AR continuously checks if the device's logcat contains an entry matching the "\<expr\>" where "\<expr\>" is a regular expression. If this is the case the run will be stopped. Please note that the `regex` option is required to specify the regex.
+      ```js
+      "run_stopping_condition" : {"logcat_regex" : {"regex" : "<expr>"}}
+      ```
+2. The reception of an HTTP POST request.
+
+    With the configuration below AR will start a local webserver on port 2222 which accepts HTTP POST requests to stop the run. The payload of these HTTP POST requests are saved to the output directory. The file format will be .json if the Content-type header is `application/json` and .txt otherwise.
+    ```js
+    "run_stopping_condition" : {"post_request" : {"server_port" : 2222}}
+    ```
+    The `server_port` option is optional. If it is not provided the local webserver will be started on port 8000. 
+    
+    For tips on how to use this option in practice consider checking out this [guide](./docs/run_stop_condition_http_post_tips.md).
+
+3. A direct call of the stop() function on an Experiment instance.   
+
+    With the configuration below AR allows one to call the stop() method on an AndroidRunner.Experiment instance to stop the current run.  
+    ```js
+    "run_stopping_condition" : {"function" : {}}
+    ```
+    This can be useful in an interaction script when we want to stop the run if some condition holds. The current Experiment instance can be accessed by `args[0]`. An example which stops the run if "certain app" is installed on the device.
+    ```py
+    def main(device, *args, **kwargs):
+      if device.is_installed("certain app"):
+        args[0].stop()
+    ```
+
+**devices** *JSON*
+A JSON object to describe the devices to be used and their arguments. Below are several examples:
+```js
+  "devices": {
+    "nexus6p": {
+      "root_disable_charging": "True",
+      "logcat_buffer_size" : 64,
+      "charging_disabled_value": 0,
+      "usb_charging_disabled_file": "/sys/class/power_supply/usb/device/charge",
+      "device_settings_reqs": {"e.www.gyroscopetest": ["location_high_accuracy", ...], ...}
+      }
+    }
+  }
+```
+
+```js
+  "devices": {
+    "nexus6p": {
+      "root_disable_charging": "False"
+    }
+  }
+```
+
+```js
+  "devices": {
+    "nexus6p": {}
+  }
+```
+The **logcat_buffer_size** option specifies the size of the logcat buffer in KB (1KB = 1024 Bytes) for the given device. This must be an integer between 64 and 262144 (which is 256MB in KB). If this value is not set a default value of 131072KB (128MB) is used.
+
+Note that the last two examples result in the same behaviour.
+
+The **root_disable_charging** option specifies if the devices needs to be root charging disabled by writing the **charging_disabled_value** to the **usb_charging_disabled_file**. Different devices have different values for the **charging_disabled_value** and **usb_charging_disabled_file**, so be careful when using this feature. Also keep an eye out on the battery percentage when using this feature. If the battery dies when the charging is root disabled, it becomes impossible to charge the device via USB.
+
+**device_settings_reqs** can be set to programmatically enable and disable settings on the test device for native apps.  It was added to automate the process of turning on and off location services in a randomized experiment where some applications required it and others that didn't.  Two options available currently: location services with the help of Google and one without.  
+
+**location_high_accuracy** is the option for location services with Google; **location_gps_only** is the other.  More adb commands are likely to be added in the future that work for other sensors and settings.  Turn off location services before the experiment starts.
+
+**WARNING:** Always check the battery settings of the device for the charging status of the device after using root disable charging.
+If the device isn't charging after the experiment is finished, reset the charging file yourself via adb su command line using:
+```shell
+adb su -c 'echo <charging enabled value> > <usb_charging_disabled_file>'
+```
+
+**paths** *Array\<String\>*
+The paths to the APKs/URLs to test with. In case of the APKs, this is the path on the local file system.
+
+**apps** *Array\<String\>*
+The package names of the apps to test when the apps are already installed on the device. For example:
+```js
+  "apps": [
+    "org.mozilla.firefox",
+    "com.quicinc.trepn"
+  ]
+```
+
+**browsers** *Array\<String\>*
+*Dependent on type = web*
+The names of browser(s) to use. Currently supported values are `chrome`, `firefox` and `opera`.
+
+**profilers** *JSON*
+A JSON object to describe the profiler plugins to be used and their arguments. Below, an example is found:
+```json
+  "profilers": {
+    "trepn": {
+      "sample_interval": 100,
+      "data_points": ["battery_power", "mem_usage"]
+    },
+    "android": {
+      "sample_interval": 100,
+      "data_points": ["cpu", "mem"],
+      "subject_aggregation": "user_subject_aggregation.py",
+      "experiment_aggregation": "user_experiment_aggregation.py"
+    }
+  }
+```
