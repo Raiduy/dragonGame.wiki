@@ -1,17 +1,16 @@
-# Experiment-Runner
+# Android Runner
+Android Runner (AR) is a tool for automatically executing measurement-based experiments on native and web apps running on Android devices.
 
-Experiment Runner is a generic framework to automatically execute measurement-based experiments on any platform. The experiments are user-defined, can be completely customized, and expressed in python code!
+The following scientific publication gives an overview about the main components, plugins, and configurations of Android Runner (as of 2020): [A-Mobile 2020 publication](https://github.com/S2-group/android-runner/blob/master/documentation/A_Mobile_2020.pdf)  
 
-*(Experiment Runner is a generalization of our previous successful tool, [Robot Runner](https://github.com/S2-group/robot-runner), for which you can read more in our [ICSE 2021 tool demo paper](https://github.com/S2-group/robot-runner/tree/master/documentation/ICSE_2021.pdf).)*
+A complete tutorial on how to use Android Runner is available in the following YouTube playlist: [Android Runner Tutorials](https://www.youtube.com/watch?v=-ZXT176ljjI&list=PLLbZZOioDh3P50WcYbuBMZEJokJH3ZONr).
 
-**Contents**
-* [Features](https://github.com/Raiduy/dragonGame/wiki/Features)
-  * [Experiment Events](https://github.com/Raiduy/dragonGame/wiki/Features#Experiment-events)
-* [Running](https://github.com/Raiduy/dragonGame/wiki/Running)
-  * [Requirements](https://github.com/Raiduy/dragonGame/wiki/Running#requirements)
-* [Plugins & Uses](https://github.com/Raiduy/dragonGame/wiki/Plugins)
-  * [CarbonCodeWrapper](https://github.com/S2-group/experiment-runner/tree/master/experiment-runner/Plugins#codecarbonwrapperpy) (plugin)
-  * [WattsUpPro](https://github.com/S2-group/experiment-runner/tree/master/experiment-runner/Plugins#wattsuppropy) (plugin)
-  * [Linux PS](https://github.com/S2-group/experiment-runner/tree/master/examples/linux-ps-profiling#ps-profiler) (use)
-  * [Linux PowerJoular](https://github.com/S2-group/experiment-runner/tree/master/examples/linux-powerjoular-profiling#powerjoular-profiler) (use)
-* [Internal Details](https://github.com/Raiduy/dragonGame/wiki/Internal-Details)
+As visualized below, Android Runner consists of the following components:
+- **Experiment orchestrator**: Is in charge of executing the whole experiment according to the experiment configuration provided by the user.
+- **Devices manager**: Is responsible for providing a layer of abstraction on the low-level operations involving the Android devices.
+- **Progress manager**: Keeps track of the execution of each run of the experiment.
+- **Plugin handler**: Provides a set of facilities for managing the profilers and an extension point that third-party developers can use for integrating their own measurement tools into Android Runner.
+
+<p align="center">
+<img src="[./documentation/overview.jpg](https://github.com/S2-group/android-runner/blob/master/documentation/overview.jpg)" alt="Overview of Android Runner" width="500"/>
+</p>
