@@ -11,4 +11,4 @@
 | [Perfetto*](https://github.com/S2-group/android-runner/tree/master/AndroidRunner/Plugins/perfetto) (mixed) | Collects data using [Perfetto](https://perfetto.dev/) which supports various data sources including memory, CPU, power and more.                                                                                                                                                            |
 > Did you develop a plugin for Android Runner? You can [create a pull request](https://github.com/S2-group/android-runner/pulls/new) in this repository and we will include it!
 
-* Please note that Perfetto may not be suited for doing energy consumption measurements, see [https://github.com/S2-group/android-runner/tree/master/AndroidRunner/Plugins/perfetto#limitations-issues--caveats](here).
+\* Please note that Perfetto may not be suited for doing energy consumption measurements, see [https://github.com/S2-group/android-runner/tree/master/AndroidRunner/Plugins/perfetto#limitations-issues--caveats](here).
