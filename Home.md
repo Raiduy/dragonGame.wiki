@@ -11,7 +11,7 @@ As visualized below, Android Runner consists of the following components:
 - **Progress manager**: Keeps track of the execution of each run of the experiment.
 - **Plugin handler**: Provides a set of facilities for managing the profilers and an extension point that third-party developers can use for integrating their own measurement tools into Android Runner.
 
-## Table of Contents
+# Table of Contents
 - [How to Cite Android Runner](./How-to-Cite-Android-Runner)
 - [Setup](./Setup)
 - [Quick Start](./Quick-Start)
