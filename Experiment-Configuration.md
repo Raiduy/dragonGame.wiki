@@ -153,7 +153,7 @@ The package names of the apps to test when the apps are already installed on the
 The names of browser(s) to use. Currently supported values are `chrome`, `firefox` and `opera`.
 
 **profilers** *JSON*
-A JSON object to describe the profiler plugins to be used and their arguments. Below, an example is found:
+A JSON object to describe the profiler plugins to be used and their arguments. Check the [Plugin Profilers](TODO) page for more detailed explanations on the profilers. Below, an example is found:
 ```json
   "profilers": {
     "trepn": {
@@ -168,3 +168,58 @@ A JSON object to describe the profiler plugins to be used and their arguments. B
     }
   }
 ```
+
+> Did you develop a plugin for Android Runner? You can [create a pull request](https://github.com/S2-group/android-runner/pulls/new) in this repository and we will include it!
+
+The profiler section may accept custom aggregation [scripts](https://github.com/S2-group/android-runner/tree/master/AndroidRunner/Plugins/garbagecollection).  If a user specified aggregation script is used then the script should contain a ```bash main(dummy, data_dir, result_file)``` method, as this method is used as the entry point to the script.  The aggregation options are as follows:
+
+**subject_aggregation** *string*
+Specify which subject aggregation to use. The default is the subject aggregation provided by the profiler.
+
+**experiment_aggregation** *string*
+Specify which experiment aggregation to use. The default is the experiment aggregation provided by the profiler.
+
+**scripts** *JSON*
+A JSON list of types and paths of scripts to run. Below is an example:
+```js
+"scripts": {
+  "before_experiment": "before_experiment.py",
+  "before_run": "before_run.py",
+  "interaction": "interaction.py",
+  "after_run": "after_run.py",
+  "after_experiment": "after_experiment.py"
+}
+```
+Below are the supported types:
+- **before_experiment**
+  executes once before the first run
+- **before_run**
+  executes before every run
+- **after_launch**
+  executes after the target app/website is launched, but before profiling starts
+- **interaction**
+  executes between the start and end of a run
+- **before_close**
+  executes before the target app/website is closed
+- **after_run**
+  executes after a run completes
+- **after_experiment**
+  executes once after the last run
+
+Instead of a path to string it is also possible to provide a JSON object in the following form:
+```js
+    "interaction": [
+      {
+        "type": "python3",
+        "path": "Scripts/interaction.py",
+        "timeout": 500,
+        "logcat_regex": "<expr>"
+      }
+   ]
+```
+- Within the JSON object you can use `"type"` to `"python3"`, `"monkeyrunner"` or, `"monkeyreplay"` depending on the type of script.
+  - `"python3"` can be used for a standard python script,
+  - `"monkeyreplay"` for running a Monkeyrunner script with the use of the Monkeyrunner framework and 
+  - `"monkeyrunner"` can be used to run a Monkeyrunner directly without the entire Monkeyrunner framework. 
+- The `"timeout"` option is to set a maximum run time in miliseconds for the specified script. 
+- The optional option `"logcat_regex"` filters the logcat messages such that it only keeps lines where the log message matches "\<expr\>" where "\<expr\>" is a regular expression.
