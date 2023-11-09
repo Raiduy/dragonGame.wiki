@@ -12,12 +12,12 @@ As visualized below, Android Runner consists of the following components:
 - **Plugin handler**: Provides a set of facilities for managing the profilers and an extension point that third-party developers can use for integrating their own measurement tools into Android Runner.
 
 ## Table of Contents
-- [How to Cite Android Runner](#how-to-cite-android-runner)
-- [Setup](#setup)
-- [Quick Start](#quick-start)
-- [Structure](#structure)
-  - [devices.json](#devicesjson)
-  - [Experiment Configuration](#experiment-configuration)
-- [Plugin Profilers](#plugin-profilers)
-- [Experiment Continuation](#experiment-continuation)
-- [Compatible Devices](#compatible-devices)
+- [How to Cite Android Runner](./How-to-Cite-Android-Runner)
+- [Setup](./Setup)
+- [Quick Start](./Quick-Start)
+- [Experiment Configuration](./Experiment-Configuration)
+  - [devices.json](./Experiment-Configuration#devicesjson)
+  - [config.json](./Experiment-Configuration#configjson)
+  - [resuming interrupted experiments](./Experiment-Configuration#resuming-interrupted-experiments)
+- [Plugin Profilers](./Plugin-Profilers)
+- [Tested Devices](./Tested-Devices)
