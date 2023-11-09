@@ -247,3 +247,8 @@ Instead of a path to string it is also possible to provide a JSON object in the 
   - `"monkeyrunner"` can be used to run a Monkeyrunner directly without the entire Monkeyrunner framework. 
 - The `"timeout"` option is to set a maximum run time in miliseconds for the specified script. 
 - The optional option `"logcat_regex"` filters the logcat messages such that it only keeps lines where the log message matches "\<expr\>" where "\<expr\>" is a regular expression.
+
+## Resuming Interrupted Experiments
+In case of an error or a user abort during experiment execution, it is possible to continue the experiment if desired. This is possible by using a ```--progress``` tag with the starting command. For example:
+
+```python3 android_runner your_config.json --progress path/to/progress.xml```
