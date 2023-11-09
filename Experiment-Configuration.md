@@ -174,7 +174,7 @@ The names of browser(s) to use. Currently supported values are `chrome`, `firefo
 
 ### profilers
 **profilers** *JSON*
-A JSON object to describe the profiler plugins to be used and their arguments. Check the [Plugin Profilers](TODO) page for more detailed explanations on the profilers. Below, an example is found:
+A JSON object to describe the profiler plugins to be used and their arguments. Check the [Plugin Profilers](./Plugin-Profilers) page for more detailed explanations on the profilers. Below, an example is found:
 ```json
   "profilers": {
     "trepn": {
